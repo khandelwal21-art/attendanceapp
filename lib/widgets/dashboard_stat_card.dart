@@ -52,7 +52,7 @@ class DashboardStatCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   title,
-                  style: AppTheme.bodyText.copyWith(fontSize: 15),
+                  style: AppTheme.bodyText.copyWith(fontSize: 13),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),

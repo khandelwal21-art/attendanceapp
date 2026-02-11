@@ -2,13 +2,14 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:nexuscrm/models/user_model.dart';
+import '../../constants/constants.dart';
 
 class AuthService extends GetxService {
 
   Future<UserModel?> login(String email, String password) async {
     try {
       final response = await http.post(
-        Uri.parse("http://18.138.124.3/accounts/apilogin/"),
+        Uri.parse("${StringConstants.baseUrl}/apilogin/"),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'username': email,

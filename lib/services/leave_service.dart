@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/leave_model.dart';
+import '../constants/constants.dart';
 
 class LeaveService extends GetxService{
   final storage=GetStorage();
@@ -13,15 +14,15 @@ class LeaveService extends GetxService{
   Future<List<LeaveModel>> getLeaveData() async {
     try {
       final response = await http.get(
-        Uri.parse('http://18.138.124.3/accounts/leaves/leave_history/'),
+        Uri.parse('${StringConstants.baseUrl}/leaves/leave_history/'),
         headers: {
           'Authorization': 'Token $token',
           'Content-Type': 'application/json'
         },
       );
 
-      print("Status: ${response.statusCode}");
-      print("Body: ${response.body}");
+      // print("Status: ${response.statusCode}");
+      // print("Body: ${response.body}");
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = jsonDecode(response.body);
@@ -37,7 +38,7 @@ class LeaveService extends GetxService{
         throw Exception('Failed to load leave history');
       }
     } catch (e) {
-      print('error in leave service: $e');
+      // print('error in leave service: $e');
       return [];
     }
   }
@@ -45,7 +46,7 @@ class LeaveService extends GetxService{
   Future<dynamic> addLeave(String leaveType, String startDate, String endDate, String reason) async {
     try{
       final response = await http.post(
-          Uri.parse('http://18.138.124.3/accounts/leave/request/'),
+          Uri.parse('${StringConstants.baseUrl}/leave/request/'),
           body:jsonEncode({
             "leave_type": leaveType,
             "start_date": startDate,
@@ -57,15 +58,14 @@ class LeaveService extends GetxService{
             'Content-Type':'application/json'
           });
 
-      print(response.body);
-      var data=jsonDecode(response.body);
+      // print(response.body);
       if(response.statusCode==200||response.statusCode==201){
         return true;
       }else{
         return false;
       }
     }catch(e){
-      print('error in add leave service: $e');
+      // print('error in add leave service: $e');
       return false;
     }
     }

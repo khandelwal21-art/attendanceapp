@@ -4,11 +4,12 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/lead_response.dart';
+import '../constants/constants.dart';
 
 class AutoCallService extends GetxService {
 
   Future<LeadsResponse?> fetchDashboard() async {
-    const url = 'http://18.138.124.3/accounts/api/staff/dashboard';
+    const url = '${StringConstants.baseUrl}/api/staff/dashboard';
     final storage = GetStorage();
     final token = storage.read('token');
 
@@ -25,11 +26,11 @@ class AutoCallService extends GetxService {
         final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
         return LeadsResponse.fromJson(jsonResponse);
       } else {
-        print('API Error: ${response.statusCode}');
+        // print('API Error: ${response.statusCode}');
         return null;
       }
     } catch (e) {
-      print('API Exception: $e');
+      // print('API Exception: $e');
       return null;
     }
   }
@@ -42,7 +43,7 @@ class AutoCallService extends GetxService {
   final token = GetStorage().read('token');
 
   final url =
-  'http://18.138.124.3/accounts/api/staff/update-lead/$leadId/';
+  '${StringConstants.baseUrl}/api/staff/update-lead/$leadId/';
 
   try {
   final response = await http.post(
@@ -57,14 +58,14 @@ class AutoCallService extends GetxService {
   );
 
   if (response.statusCode == 200 || response.statusCode == 202) {
-  print("✅ Lead updated successfully");
+  // print("✅ Lead updated successfully");
   return true;
   } else {
-  print("Update failed: ${response.body}");
+  // print("Update failed: ${response.body}");
   return false;
   }
   } catch (e) {
-  print(" API Exception: $e");
+  // print(" API Exception: $e");
   return false;
   }
   }

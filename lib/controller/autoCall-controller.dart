@@ -4,7 +4,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 import '../models/lead_response.dart';
-import '../services/autoCall-services.dart';
+import '../services/auto_call_services.dart';
 
 class AutoCallController extends GetxController {
   final AutoCallService service = Get.find();

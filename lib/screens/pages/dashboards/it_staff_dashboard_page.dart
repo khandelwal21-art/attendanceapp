@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexuscrm/constants/constants.dart';
 import 'package:nexuscrm/controller/it_staff_dashboard_controller.dart';
 import 'package:nexuscrm/widgets/dashboard_stat_card.dart';
 import 'package:nexuscrm/widgets/modern_text_field.dart';
@@ -10,14 +11,13 @@ import '../../../models/dashboard_extension.dart';
 import '../../../widgets/glass_card.dart';
 import '../../project_screen.dart';
 
-class ItStaffDashboardPage extends StatelessWidget {
-  ItStaffDashboardPage({super.key});
-
-  final ItStaffDashboardController controller = Get.find();
+class ItStaffDashboardPage extends GetView<ItStaffDashboardController> {
+  const ItStaffDashboardPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: AppTheme.backgroundLight,
       body: SafeArea(
         child: SingleChildScrollView(
@@ -25,14 +25,15 @@ class ItStaffDashboardPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Overview", style: AppTheme.heading2),
+              // main heading text
+              Text(StringConstants.itDashBoardMainHeading, style: AppTheme.heading2),
               const SizedBox(height: 16),
 
               // Stat Cards
               GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  childAspectRatio: 1,
+                  childAspectRatio: 1.1,
                   mainAxisSpacing: 16,
                   crossAxisSpacing: 16,
                 ),
@@ -44,7 +45,6 @@ class ItStaffDashboardPage extends StatelessWidget {
 
                   return Obx(() {
                     int value = 0;
-
                     if (item['title'] == 'Total Projects') {
                       value = controller.totalProjects.value;
                     } else if (item['title'] == "Total Tasks") {
@@ -113,48 +113,11 @@ class ItStaffDashboardPage extends StatelessWidget {
               const SizedBox(height: 24),
 
               // Search & Filter
-              Row(
-                children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: 50,
-                      child: ModernTextField(
-                        controller:controller.searchController,
-                        hintText: "Search leads...",
-                        prefixIcon: Icons.search,
-                        onChanged:(value){
-                          controller.updateFilteredProject(value);
-                        },
-                        
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Container(
-                    height: 50,
-                    width: 50,
-                    decoration: BoxDecoration(
-                      gradient: AppTheme.primaryGradient,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppTheme.primaryColor.withOpacity(0.3),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        )
-                      ],
-                    ),
-                    child: IconButton(
-                      onPressed: () {},
-                      icon: const Icon(Icons.filter_list, color: Colors.white),
-                    ),
-                  )
-                ],
-              ),
+              SearchBar(),
 
               const SizedBox(height: 24),
 
-              Text("Recent Projects",style:TextStyle(color: Colors.black45,fontWeight: FontWeight.w500,fontSize: 20),),
+              Text(StringConstants.itDashBoardRecentProjectHeading,style:TextStyle(color: Colors.black45,fontWeight: FontWeight.w500,fontSize: 20),),
               // Recent Projects
               Obx(() {
                 final recent = controller.filteredProjects;
@@ -270,6 +233,53 @@ class _ActionButton extends StatelessWidget {
         Text(label,
             style: TextStyle(
                 fontSize: 12, color: AppTheme.textSecondary)),
+      ],
+    );
+  }
+}
+
+class  SearchBar extends GetView<ItStaffDashboardController> {
+  const SearchBar({super.key});
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: SizedBox(
+            height: 50,
+            child: ModernTextField(
+              controller:controller.searchController,
+              hintText: "Search leads...",
+              prefixIcon: Icons.search,
+              onChanged:(value){
+                controller.updateFilteredProject(value);
+              },
+
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Container(
+          height: 50,
+          width: 50,
+          decoration: BoxDecoration(
+            gradient: AppTheme.primaryGradient,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.primaryColor.withOpacity(0.3),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              )
+            ],
+          ),
+          child: IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.filter_list, color: Colors.white),
+          ),
+        )
       ],
     );
   }

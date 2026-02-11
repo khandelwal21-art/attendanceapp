@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:nexuscrm/models/project_model.dart';
 import 'package:nexuscrm/models/task_model.dart';
+import '../constants/constants.dart';
 
 class ItStaffDashboardService  extends GetxService{
 final storage=GetStorage();
@@ -15,7 +16,7 @@ late final token =storage.read('token');
 
     try{
       final response=await http.get(
-        Uri.parse("http://18.138.124.3/api/projects/projects/"),
+        Uri.parse("${StringConstants.apiUrl}/projects/projects/"),
           headers: {
           'Authorization':'Token $token',
             'Content-Type':"application/json"
@@ -39,7 +40,7 @@ late final token =storage.read('token');
 
   Future<TaskModel> getAllAssignedTasks()async{
     try{
-      final response=await http.get(Uri.parse("http://18.138.124.3/api/projects/tasks/"),
+      final response=await http.get(Uri.parse("${StringConstants.apiUrl}/projects/tasks/"),
       headers: {
         'Authorization':"Token $token",
         'Content-Type':"application/json"

@@ -5,6 +5,7 @@
   import 'package:get_storage/get_storage.dart';
   import 'package:http/http.dart' as http;
   import '../models/attendance_record.dart';
+import '../constants/constants.dart';
 
   class MarkAttendanceService  extends GetxService {
     final storage = GetStorage();
@@ -42,7 +43,7 @@
       await Future.delayed(const Duration(seconds: 1));
       final token = storage.read('token'); // 👈 get token from local storage
       final url =
-      Uri.parse('http://18.138.124.3/accounts/myattendance/');
+      Uri.parse('${StringConstants.baseUrl}/myattendance/');
       final response =
       await http.get(
           url,
@@ -65,7 +66,7 @@
       required double lat,
       required double long, // 👈 pass token
     }) async {
-      final url = Uri.parse('http://18.138.124.3/accounts/checkin/');
+      final url = Uri.parse('${StringConstants.baseUrl}/checkin/');
 
       final response = await http.post(
         url,
@@ -81,12 +82,10 @@
 
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        print("CHECK IN SUCCESS");
+        // print("CHECK IN SUCCESS");
         return {'success':true,'message':'Check in successful','data':jsonDecode(response.body)};
       }
       else {
-        print("CHECK IN FAILED");
-        print(response.body);
         return {'success':false,'message':response,'data':jsonDecode(response.body)};
       }
     }
@@ -96,7 +95,7 @@
     Future<String> checkOut({
       Map<String, String>? info,
     }) async {
-      final url = Uri.parse('http://18.138.124.3/accounts/checkout/');
+      final url = Uri.parse('${StringConstants.baseUrl}/checkout/');
 
       final response = await http.post(
         url,
@@ -113,13 +112,11 @@
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        print("checked out");
+        // print("checked out");
         return "Checked out successfully";
       } else {
         // 🔥 PRINT ERROR DETAILS HERE
-        print("CHECK OUT FAILED");
-        print("Status Code: ${response.statusCode}");
-        print("Response Body: ${response.body}");
+
 
         throw Exception(
           "Check-out failed (${response.statusCode}): ${response.body}",

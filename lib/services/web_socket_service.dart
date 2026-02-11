@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
+import '../constants/constants.dart';
 
 class WebSocketService {
 
@@ -35,7 +36,7 @@ class WebSocketService {
     final token = GetStorage().read('token');
 
     _channel=WebSocketChannel.connect(
-        Uri.parse('ws://18.138.124.3/ws/notifications/?token=$token')
+        Uri.parse('${StringConstants.wsUrl}/notifications/?token=$token')
     );
 
     debugPrint("WebSocket connected! $_channel");

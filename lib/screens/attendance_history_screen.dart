@@ -8,6 +8,7 @@ import 'package:nexuscrm/widgets/glass_card.dart';
 import 'package:nexuscrm/widgets/kAppBar.dart';
 import '../models/attandance_tracker.dart';
 import '../models/attendance_month_response.dart';
+import '../constants/constants.dart';
 
 // --- UI DATA MODELS ---
 class AttendanceUIModel {
@@ -67,7 +68,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
     final box = GetStorage();
     final String? token = box.read('token');
     final monthString = DateFormat('yyyy-MM').format(month);
-    final url = 'http://18.138.124.3/accounts/attendance/calendar/?month=$monthString';
+    final url = '${StringConstants.baseUrl}/attendance/calendar/?month=$monthString';
 
     try {
       final response = await http.get(
@@ -111,7 +112,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
     final box = GetStorage();
     final String? token = box.read('token');
     final monthString = DateFormat('yyyy-MM').format(month);
-    final url = 'http://18.138.124.3/accounts/attendance/tracker/?month=$monthString';
+    final url = '${StringConstants.baseUrl}/attendance/tracker/?month=$monthString';
 
     try {
       final response = await http.get(

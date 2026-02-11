@@ -36,9 +36,8 @@ class DashScreen extends StatelessWidget {
         default:
           body = Center(child: Text('Unknown Role'));
       }
-
       return Scaffold(
-        appBar: KAppBar(title: role),
+        appBar: KAppBar(title: authController.user.value!.name!),
         drawer: KDrawer(menuItems: menu),
         body: body,
       );
